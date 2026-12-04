@@ -43,6 +43,6 @@ def details(id):
         for line in lector:
             if int(line['id']) == id:
                 return render_template("book-details.html", leitor=line)
-        return render_template("book-details.html", leitor=404)
+        return render_template("book-details.html", leitor=404), 404
 if __name__ == "__main__":
     app.run(debug=True)
