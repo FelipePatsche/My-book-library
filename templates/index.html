@@ -1,0 +1,26 @@
+{% extends 'layout.html' %}
+
+{% block name %}Home{% endblock %}
+{% block main %}
+    {% for message in leitor %}
+         <div class="book-list-container">
+            <a href="{{url_for('details', id=message['id'])}}" class="book-card-link">
+                <div class="book-card">
+                <img src="{{message.poster}}" alt="{{message.nome}}">
+                <h3></h3>
+                    <div class="rating">
+                        {% for i in range(5) %}
+                        {% if (i + 1) <= (message.rat|int) %}
+                            <span>★</span>
+                        {% else %}
+                            <span class="star-empty">★</span>
+                        {% endif %}
+                        
+                        {% endfor %}
+                    </div>
+            </div>
+            </a>
+         </div>
+    {% endfor %}
+{% endblock %}
+    

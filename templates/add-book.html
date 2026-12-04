@@ -1,31 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../css/style.css">
-    <title>My Book Library - Add New Review</title>
-</head>
-<body>
-    <header>
-       <div>
-            <a href="../index.html" >
-                <img src="../assets/images/book.svg" alt="my library icon" height="32">
-                <span>MLib</span>
-            </a>
-       </div>
-       <nav>
-        <a href="../pages/add-book.html">
-        <button class="add-button" aria-label="Add new book review">+</button>
-        </a>
-       </nav>
-    </header>
-    <main>
+{% extends 'layout.html' %}
+
+{% block name %}Add New Review{% endblock %}
+{% block main %}
          <div class="form-page-container">
     <h2>New Review</h2>
 
     <div class="form-container">
-        <form>
+        <form method="post">
             <div class="form-group">
                 <label for="book-name">Book Name</label>
                 <input name="book-name" type="text" id="book-name" placeholder="Enter the book title" required>
@@ -74,12 +55,4 @@
     </div>
 </div>
 
-    </main>
-    
-    <footer>
-         <strong>This demo uses fictitious data, does not save reviews, does not add books or load covers, and the button does not suggest registration.</strong>
-        <p>&copy; 2025 MLib &ndash; My book Library</p>
-    </footer>
-
-</body>
-</html>
+{% endblock %}
