@@ -4,7 +4,7 @@ app = Flask(__name__)
 @app.route("/")
 def index():
     f = []
-    with open("book.csv", "r", encoding="utf-8") as a:
+    with open("books.csv", "r", encoding="utf-8") as a:
         lector = csv.DictReader(a)
         for line in lector:
             f.append(line)
@@ -17,7 +17,7 @@ def add_book():
 @app.post("/add")
 def form():
     numero = 0
-    with open("book.csv", "r", encoding="utf-8") as a:
+    with open("books.csv", "r", encoding="utf-8") as a:
         lector = csv.DictReader(a)
         for line in lector:
             numero += 1
@@ -31,17 +31,18 @@ def form():
     dicio["text"] = request.form.get("review-text")
     dicio["id"] = numero
     field = ["name", "genre", "author", "poster", "dat", "rat", "text", "id"]
-    with open("book.csv", "a", encoding="utf-8", newline="") as a:
+    with open("books.csv", "a", encoding="utf-8", newline="") as a:
        scriptor = csv.DictWriter(a, fieldnames=field)
        scriptor.writerow(dicio)
     return redirect(url_for("index"))
 
-@app.route("/book/<int:id>")
+@app.route("/books/<int:id>")
 def details(id):
-    with open("book.csv", "r", encoding="utf-8") as a:
+    with open("books.csv", "r", encoding="utf-8") as a:
         lector = csv.DictReader(a)
         for line in lector:
             if int(line['id']) == id:
                 return render_template("book-details.html", leitor=line)
+        return render_template("book-details.html", leitor=404)
 if __name__ == "__main__":
     app.run(debug=True)

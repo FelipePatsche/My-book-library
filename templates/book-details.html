@@ -1,6 +1,7 @@
 {% extends 'layout.html'%}
 {% block name %}Book Details{% endblock %}
 {% block main %}
+{% if leitor != 404 %}
      <div class="details-box">
             <img src="{{leitor.poster}}" alt="{{leitor.name}} &dash; {{leitor.author}}">
             <div class="review-box">
@@ -29,6 +30,10 @@
             </div>
             </div>
          </div>
+    {% else %}
+    <h1>404 (not found)</h1>
+    {% endif %}
+
          
 {% endblock %}
 
