@@ -1,64 +1,34 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{url_for('style.css')}}">
-    <title>My Book Library &dash; Book Details</title>
-</head>
-<body>
-    <header>
-       <div>
-            <a href="../index.html" >
-                <img src="../assets/images/book.svg" alt="my library icon" height="32">
-                <span>MLib</span>
-            </a>
-       </div>
-       <nav>
-        <a href="../pages/add-book.html">
-        <button class="add-button" aria-label="Add new book review">+</button>
-        </a>
-       </nav>
-    </header>
-    <main>
-         <div class="details-box">
-            <img src="../assets/images/image.png" alt="O Homem que Calculava &dash; Malba Tahan">
+{% extends 'layout.html'%}
+{% block name %}Book Details{% endblock %}
+{% block main %}
+     <div class="details-box">
+            <img src="{{leitor.poster}}" alt="{{leitor.name}} &dash; {{leitor.author}}">
             <div class="review-box">
-            <h2>O Homem que Calculava</h2>
+            <h2>{{leitor.name}}</h2>
             <div class="review-texting">
                 <h3>Readed on:</h3>
-                <span class="date-on">12/14/2025</span>
+                <span class="date-on">{{leitor.dat}}</span>
             </div>
 
             <div class="review-texting">
                 <h3>Author:
                 </h3>
-                <span>Malba Tahan</span>
+                <span>{{leitor.author}}</span>
             </div>
 
             <div class="review-texting">
                 <h3>Rating:</h3>
                 <div class="rating">
-                    5/5
+                    {{leitor.rat}}/5
                 </div>
             </div>
 
             <div class="review-texting">
                 <h3>"Resenha"</h3>
-                <p class="review-text-new">   A história é narrada do ponto de vista de Malba Tahan, que andando em seu camelo a caminho de Bagdá avista um viajante que está descansando das fadigas de uma viagem. Ao aproximar-se, ele percebe que este viajante está contando alguns números e pensando após as contagens, Malba decide por curiosidade perguntar ao homem o significado daqueles números.
-   Este homem se chama Beremiz Samir, e conta que praticou desde pequeno a contagem de rebanhos, seus erros foram o que lhe motivaram a melhorar, conseguindo contar perfeitamente até mesmo todas as abelhas de um enxame. Beremiz conta também que está indo para Bagdá descansar um pouco de seu trabalho de vendedor de frutos e que durante as pausas para respirar aproveita para exercitar sua matemática, nesta parada em questão estava contando os ramos de uma figueira próxima.
-   Tahan percebe que essa habilidade poderia garantir a Beremiz um emprego de grande reconhecimento em Bagdá, com esse objetivo os dois seguem para a capital iraquiana.
-   O Homem que calculava é um livro recomendado aos amantes dos números por trazer várias situações e problemas relacionados à matemática e que são brilhantemente resolvidos e comprovados por Beremiz.
-
-Autor da resenha: Luciano Cardoso Dias.</p>
+                <p class="review-text-new"> {{leitor.text}}</p>
             </div>
             </div>
          </div>
          
-    </main>
-    <footer>
-    <p>&copy; 2025 MLib &ndash; My book Library</p>
-</footer>
+{% endblock %}
 
-</body>
-</html>

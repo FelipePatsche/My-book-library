@@ -38,6 +38,10 @@ def form():
 
 @app.route("/book/<int:id>")
 def details(id):
-    return render_template("book-details.html")
+    with open("book.csv", "r", encoding="utf-8") as a:
+        lector = csv.DictReader(a)
+        for line in lector:
+            if int(line['id']) == id:
+                return render_template("book-details.html", leitor=line)
 if __name__ == "__main__":
     app.run(debug=True)
