@@ -6,7 +6,7 @@
     <h2>New Review</h2>
 
     <div class="form-container">
-        <form method="post">
+        <form action="{{url_for('form')}}"method="post">
             <div class="form-group">
                 <label for="book-name">Book Name</label>
                 <input name="book-name" type="text" id="book-name" placeholder="Enter the book title" required>
@@ -50,7 +50,7 @@
     <label for="review-text">My "Resenha"</label>
     <textarea name="review-text" required id="review-text" rows="5" placeholder="Write your thoughts here..."></textarea>
 </div>
-<button name="add" type="submit" class="submit-button">Add (dont really add, read bellow)</button>
+<button name="add" type="submit" class="submit-button">Add</button>
         </form>
     </div>
 </div>
